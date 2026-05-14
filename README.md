@@ -1,3 +1,19 @@
+# openclaw-docs — PQSafe Cookbook Contribution
+
+> **Submitted for upstream merge: 2026-05-14**
+> Commit: [6897f17](https://github.com/rayc0/docs/commit/6897f17912406bc63709e4c2c8a00e9f0e4bd173)
+> Branch: `cookbook/payment-security-patterns`
+> Upstream compare: https://github.com/openclaw/docs/compare/main...rayc0:docs:cookbook/payment-security-patterns
+> Author: Raymond Chau (PQSafe) — raymond@pqsafe.xyz
+>
+> The added file `docs/cookbook/payment-security-patterns.md` (~400 lines) documents
+> the SpendEnvelope + `before_tool_call` interception pattern for payment-capable
+> OpenClaw skills, with a reference implementation in `@pqsafe/openclaw`.
+> A PR was submitted to `openclaw/docs` but PRs are currently disabled at repo level —
+> this fork serves as the public, timestamped record of the contribution pending merge.
+
+---
+
 # openclaw-docs
 
 Mirror repo for the published OpenClaw docs site.
@@ -18,16 +34,3 @@ Source of truth lives in [`openclaw/openclaw`](https://github.com/openclaw/openc
 - The translate workflow computes a pending file list before calling the model.
 - If no English source hashes changed, the workflow skips the expensive translation step entirely.
 - If files changed, only the pending files are translated.
-- The workflow retries transient model-format failures.
-
-## Editing rules
-
-- Do not treat this repo as the primary place for English doc edits.
-- Make English doc changes in `openclaw/openclaw`, then let sync copy them here.
-- zh-CN pages in `docs/zh-CN/**` and uk pages in `docs/uk/**` are generated output.
-- `.openclaw-sync/source.json` records which `openclaw/openclaw` commit this mirror was synced from.
-
-## Secrets
-
-- `OPENCLAW_DOCS_SYNC_TOKEN` lives in `openclaw/openclaw` and lets the source repo push into this repo.
-- `OPENCLAW_DOCS_I18N_OPENAI_API_KEY` lives in this repo and powers locale translation refreshes.
